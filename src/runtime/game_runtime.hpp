@@ -95,6 +95,7 @@ namespace hades
 #endif
 
     std::string project_name() const;
+    void handle_script_requests();
     void handle_pending_world_load();
   };
 }

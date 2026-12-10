@@ -1653,6 +1653,12 @@ namespace hades
 #endif
         }
 
+        // A script asked to quit, which in the editor means leaving play mode.
+        if (editor.state.isPlaying && ScriptRuntime::consume_quit_request())
+        {
+          stop_active_play_mode("");
+        }
+
         // Handle pending world load requests from scripts.
         if (editor.state.isPlaying)
         {

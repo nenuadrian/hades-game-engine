@@ -392,6 +392,11 @@ namespace hades
                 ImGui::InputText("Text", &widget.text);
                 ImGui::DragFloat("Text Size (px)", &widget.textSize, 0.5f, 1.0f, 512.0f);
               }
+              if (widget.type == "text")
+              {
+                ImGui::Combo("Text Align", &widget.textAlign, "Left\0Centre\0Right\0");
+                widget.textAlign = std::clamp(widget.textAlign, 0, 2);
+              }
               if (widget.type == "bar")
               {
                 ImGui::SliderFloat("Value", &widget.value, 0.0f, 1.0f);

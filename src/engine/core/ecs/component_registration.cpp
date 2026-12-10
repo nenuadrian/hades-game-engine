@@ -59,6 +59,7 @@ namespace hades
           {"fillColorA", w.fillColorA},
           {"text", w.text},
           {"textSize", w.textSize},
+          {"textAlign", w.textAlign},
           {"value", w.value},
           {"bindVariable", w.bindVariable},
           {"onClickEvent", w.onClickEvent}};
@@ -96,6 +97,7 @@ namespace hades
       w.fillColorA = in.value("fillColorA", 1.0f);
       w.text = in.value("text", std::string());
       w.textSize = in.value("textSize", 16.0f);
+      w.textAlign = in.value("textAlign", 0);
       w.value = in.value("value", 1.0f);
       w.bindVariable = in.value("bindVariable", std::string());
       w.onClickEvent = in.value("onClickEvent", std::string());

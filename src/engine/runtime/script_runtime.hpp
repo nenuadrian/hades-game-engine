@@ -110,6 +110,9 @@ namespace hades
     /// Check if a script has requested a world load. Returns the world name if so.
     static std::optional<std::string> consume_pending_world_load();
 
+    /// True once after a script called HadesAPI::requestQuit().
+    static bool consume_quit_request();
+
     /// Collect observed variables set by scripts via HadesAPI.Observe().
     /// Returns a JSON object string, e.g. {"score":10,"health":100}.
     std::string collect_observations() const;

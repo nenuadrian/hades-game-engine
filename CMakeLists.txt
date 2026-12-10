@@ -85,6 +85,27 @@ function(hades_stage_windows_runtime_dlls target)
   endif()
 endfunction()
 
+# User scripts are compiled into a shared library at play start and resolve
+# engine symbols from the executable that loads them. A plain static link keeps
+# only the engine objects the host itself references, so a script calling
+# anything else (hierarchy helpers, entity factories) fails to load. Hosts link
+# the whole engine archive and export its symbols instead. Windows scripts do
+# not link against the host, so nothing changes there.
+function(hades_configure_script_host target)
+  if(WIN32 OR NOT TARGET "${target}")
+    return()
+  endif()
+
+  if(APPLE)
+    target_link_options("${target}" PRIVATE "LINKER:-force_load,$<TARGET_FILE:HadesEngine>")
+  else()
+    target_link_options(
+      "${target}" PRIVATE
+      "LINKER:--whole-archive,$<TARGET_FILE:HadesEngine>,--no-whole-archive")
+  endif()
+  set_target_properties("${target}" PROPERTIES ENABLE_EXPORTS ON)
+endfunction()
+
 find_package(Vulkan REQUIRED)
 hades_configure_dependencies()
 
@@ -323,6 +344,7 @@ if(APPLE)
   target_link_libraries(${PROJECT_NAME} PRIVATE "-framework AppKit")
 endif()
 hades_stage_windows_runtime_dlls(${PROJECT_NAME})
+hades_configure_script_host(${PROJECT_NAME})
 
 # ---------------------------------------------------------------------------
 # HadesRuntime standalone game executable
@@ -348,6 +370,7 @@ if(TARGET SDL2::SDL2main)
   target_link_libraries(HadesRuntime PRIVATE SDL2::SDL2main)
 endif()
 hades_stage_windows_runtime_dlls(HadesRuntime)
+hades_configure_script_host(HadesRuntime)
 
 # ---------------------------------------------------------------------------
 # Tests
@@ -377,6 +400,7 @@ if(HADES_ENABLE_HNE_TRAINING AND TARGET hne_training)
 endif()
 
 hades_stage_windows_runtime_dlls(hades_tests)
+hades_configure_script_host(hades_tests)
 
 # ---------------------------------------------------------------------------
 # Headless editor smoke test

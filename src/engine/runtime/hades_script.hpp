@@ -102,6 +102,25 @@ namespace hades
       std::lock_guard<std::mutex> lock(mutex_);
       observations_.clear();
       pendingWorldLoad_.reset();
+      quitRequested_ = false;
+    }
+
+    // --- Quitting ---
+    // Asks the host to end the game after the current frame. The standalone
+    // runtime closes its window and the editor leaves play mode.
+
+    static void requestQuit()
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      quitRequested_ = true;
+    }
+
+    static bool consumeQuitRequest()
+    {
+      std::lock_guard<std::mutex> lock(mutex_);
+      const bool requested = quitRequested_;
+      quitRequested_ = false;
+      return requested;
     }
 
     // --- Audio engine access ---
@@ -225,6 +244,7 @@ namespace hades
     static inline std::unordered_map<std::string, ObsValue> observations_;
     static inline std::optional<std::string> pendingWorldLoad_;
     static inline AudioEngine *audioEngine_ = nullptr;
+    static inline bool quitRequested_ = false;
   };
 }
 

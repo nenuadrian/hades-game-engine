@@ -396,7 +396,7 @@ namespace hades
         return;
       }
 
-      handle_pending_world_load();
+      handle_script_requests();
     }
 
     if (blueprintRuntime_.is_running())
@@ -409,7 +409,7 @@ namespace hades
         return;
       }
 
-      handle_pending_world_load();
+      handle_script_requests();
     }
 
     // Dispatch pending events, then update all engine systems.
@@ -453,7 +453,7 @@ namespace hades
         return;
       }
 
-      handle_pending_world_load();
+      handle_script_requests();
     }
 
     if (blueprintRuntime_.is_running())
@@ -466,7 +466,7 @@ namespace hades
         return;
       }
 
-      handle_pending_world_load();
+      handle_script_requests();
     }
 
     // Dispatch pending events, then update all engine systems.
@@ -706,6 +706,16 @@ namespace hades
     api_->stop();
   }
 #endif // HADES_ENABLE_API
+
+  void GameRuntime::handle_script_requests()
+  {
+    if (ScriptRuntime::consume_quit_request())
+    {
+      running_ = false;
+      return;
+    }
+    handle_pending_world_load();
+  }
 
   void GameRuntime::handle_pending_world_load()
   {
