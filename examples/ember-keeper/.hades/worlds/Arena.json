@@ -1,0 +1,1505 @@
+{
+  "entities": [
+    {
+      "id": 1,
+      "components": {
+        "name": {
+          "value": "Arena"
+        },
+        "hierarchy": {
+          "children": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "parent": null
+        },
+        "world": {
+          "isDefault": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "components": {
+        "name": {
+          "value": "Camera"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "camera": {
+          "farClip": 400.0,
+          "fovY": 50.0,
+          "isMainCamera": true,
+          "nearClip": 0.1
+        },
+        "audioListener": {
+          "enabled": true,
+          "forwardX": 0.0,
+          "forwardY": 0.0,
+          "forwardZ": 1.0,
+          "upX": 0.0,
+          "upY": 1.0,
+          "upZ": 0.0
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 18.0,
+          "z": -12.0
+        },
+        "rotation3d": {
+          "qx": 0.480422,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 0.877037
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "CameraRig",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/CameraRig.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "components": {
+        "name": {
+          "value": "Moonlight"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 20.0,
+          "z": 0.0
+        },
+        "light": {
+          "type": 0,
+          "colorR": 0.55,
+          "colorG": 0.62,
+          "colorB": 0.85,
+          "intensity": 0.55,
+          "range": 10.0,
+          "directionX": 0.35,
+          "directionY": -1.0,
+          "directionZ": 0.45,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "components": {
+        "name": {
+          "value": "Backdrop"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -3.0,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 400.0,
+          "y": 1.0,
+          "z": 400.0
+        },
+        "primitive": {
+          "type": 1
+        },
+        "meshRenderer": {
+          "baseColorR": 0.02,
+          "baseColorG": 0.02,
+          "baseColorB": 0.035,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "components": {
+        "name": {
+          "value": "Floor"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -0.5,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 24.0,
+          "y": 1.0,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.23,
+          "baseColorG": 0.21,
+          "baseColorB": 0.27,
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "components": {
+        "name": {
+          "value": "Wall North"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.4,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.8,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.34,
+          "baseColorG": 0.3,
+          "baseColorB": 0.36,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "components": {
+        "name": {
+          "value": "Wall South"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.4,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.8,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.34,
+          "baseColorG": 0.3,
+          "baseColorB": 0.36,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "components": {
+        "name": {
+          "value": "Wall East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 0.4,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.8,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.34,
+          "baseColorG": 0.3,
+          "baseColorB": 0.36,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "components": {
+        "name": {
+          "value": "Wall West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 0.4,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.8,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.34,
+          "baseColorG": 0.3,
+          "baseColorB": 0.36,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "components": {
+        "name": {
+          "value": "Pillar North East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 1.0,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.3,
+          "baseColorG": 0.27,
+          "baseColorB": 0.33,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "components": {
+        "name": {
+          "value": "Brazier North East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 2.45,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.7,
+          "y": 0.7,
+          "z": 0.7
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.45,
+          "baseColorB": 0.12,
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.5,
+          "colorB": 0.2,
+          "intensity": 1.6,
+          "range": 13.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 12,
+      "components": {
+        "name": {
+          "value": "Pillar North West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 1.0,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.3,
+          "baseColorG": 0.27,
+          "baseColorB": 0.33,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 13,
+      "components": {
+        "name": {
+          "value": "Brazier North West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 2.45,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.7,
+          "y": 0.7,
+          "z": 0.7
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.45,
+          "baseColorB": 0.12,
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.5,
+          "colorB": 0.2,
+          "intensity": 1.6,
+          "range": 13.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 14,
+      "components": {
+        "name": {
+          "value": "Pillar South East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 1.0,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.3,
+          "baseColorG": 0.27,
+          "baseColorB": 0.33,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 15,
+      "components": {
+        "name": {
+          "value": "Brazier South East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 2.45,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.7,
+          "y": 0.7,
+          "z": 0.7
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.45,
+          "baseColorB": 0.12,
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.5,
+          "colorB": 0.2,
+          "intensity": 1.6,
+          "range": 13.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 16,
+      "components": {
+        "name": {
+          "value": "Pillar South West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 1.0,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 2.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.3,
+          "baseColorG": 0.27,
+          "baseColorB": 0.33,
+          "metallic": 0.0,
+          "roughness": 0.8,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 17,
+      "components": {
+        "name": {
+          "value": "Brazier South West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 2.45,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.7,
+          "y": 0.7,
+          "z": 0.7
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.45,
+          "baseColorB": 0.12,
+          "metallic": 0.0,
+          "roughness": 0.4,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.5,
+          "colorB": 0.2,
+          "intensity": 1.6,
+          "range": 13.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 18,
+      "components": {
+        "name": {
+          "value": "Player"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.5,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.62,
+          "baseColorB": 0.2,
+          "metallic": 0.0,
+          "roughness": 0.35,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "PlayerController",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/PlayerController.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "components": {
+        "name": {
+          "value": "Player Glow"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 2.2,
+          "z": 0.0
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.7,
+          "colorB": 0.4,
+          "intensity": 1.5,
+          "range": 8.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 20,
+      "components": {
+        "name": {
+          "value": "Game"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "GameDirector",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/GameDirector.cpp"
+            }
+          ]
+        },
+        "uiCanvas": {
+          "space": 0,
+          "visible": true,
+          "referenceWidth": 400.0,
+          "referenceHeight": 200.0,
+          "worldWidth": 2.0,
+          "offsetX": 0.0,
+          "offsetY": 1.5,
+          "offsetZ": 0.0,
+          "billboard": true,
+          "maxDistance": 0.0,
+          "fadeDistance": 0.0,
+          "sortOrder": 0,
+          "widgets": [
+            {
+              "id": "scoreLabel",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 28,
+              "offsetY": 22,
+              "width": 360,
+              "height": 28,
+              "colorR": 0.96,
+              "colorG": 0.93,
+              "colorB": 0.88,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "SCORE 0",
+              "textSize": 24,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "life1",
+              "type": "panel",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 28,
+              "offsetY": 62,
+              "width": 26,
+              "height": 10,
+              "colorR": 1.0,
+              "colorG": 0.66,
+              "colorB": 0.2,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "life2",
+              "type": "panel",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 62,
+              "offsetY": 62,
+              "width": 26,
+              "height": 10,
+              "colorR": 1.0,
+              "colorG": 0.66,
+              "colorB": 0.2,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "life3",
+              "type": "panel",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 96,
+              "offsetY": 62,
+              "width": 26,
+              "height": 10,
+              "colorR": 1.0,
+              "colorG": 0.66,
+              "colorB": 0.2,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "waveLabel",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "offsetX": 0,
+              "offsetY": 22,
+              "width": 360,
+              "height": 28,
+              "colorR": 1.0,
+              "colorG": 0.66,
+              "colorB": 0.2,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "WAVE 1",
+              "textSize": 24,
+              "textAlign": 1,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "bestLabel",
+              "type": "text",
+              "visible": true,
+              "anchorX": 1,
+              "anchorY": 0,
+              "offsetX": -28,
+              "offsetY": 22,
+              "width": 360,
+              "height": 28,
+              "colorR": 0.72,
+              "colorG": 0.68,
+              "colorB": 0.74,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "BEST 0",
+              "textSize": 24,
+              "textAlign": 2,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "dashLabel",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 1,
+              "offsetX": 0,
+              "offsetY": -52,
+              "width": 240,
+              "height": 16,
+              "colorR": 0.72,
+              "colorG": 0.68,
+              "colorB": 0.74,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "DASH",
+              "textSize": 13,
+              "textAlign": 1,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "dashBar",
+              "type": "bar",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 1,
+              "offsetX": 0,
+              "offsetY": -28,
+              "width": 240,
+              "height": 10,
+              "colorR": 0.16,
+              "colorG": 0.14,
+              "colorB": 0.2,
+              "colorA": 0.9,
+              "fillColorR": 1.0,
+              "fillColorG": 0.66,
+              "fillColorB": 0.2,
+              "fillColorA": 1.0,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "banner",
+              "type": "text",
+              "visible": false,
+              "anchorX": 0.5,
+              "anchorY": 0.3,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 900,
+              "height": 48,
+              "colorR": 1.0,
+              "colorG": 0.66,
+              "colorB": 0.2,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 44,
+              "textAlign": 1,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "titlePanel",
+              "type": "panel",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 740,
+              "height": 400,
+              "colorR": 0.05,
+              "colorG": 0.04,
+              "colorB": 0.07,
+              "colorA": 0.86,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": "",
+              "children": [
+                {
+                  "id": "titleText",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 44,
+                  "width": 700,
+                  "height": 56,
+                  "colorR": 1.0,
+                  "colorG": 0.66,
+                  "colorB": 0.2,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "EMBER KEEPER",
+                  "textSize": 48,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleRule",
+                  "type": "panel",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 118,
+                  "width": 420,
+                  "height": 2,
+                  "colorR": 1.0,
+                  "colorG": 0.66,
+                  "colorB": 0.2,
+                  "colorA": 0.6,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "",
+                  "textSize": 16.0,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint1",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 146,
+                  "width": 700,
+                  "height": 20,
+                  "colorR": 0.96,
+                  "colorG": 0.93,
+                  "colorB": 0.88,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "GATHER THE EMBERS BEFORE THE SHADES REACH YOU",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint2",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 186,
+                  "width": 700,
+                  "height": 20,
+                  "colorR": 0.72,
+                  "colorG": 0.68,
+                  "colorB": 0.74,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "MOVE WITH WASD OR THE ARROW KEYS",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint3",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 214,
+                  "width": 700,
+                  "height": 20,
+                  "colorR": 0.72,
+                  "colorG": 0.68,
+                  "colorB": 0.74,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "SPACE DASHES THROUGH SHADES AND BANISHES THEM",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint4",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 242,
+                  "width": 700,
+                  "height": 20,
+                  "colorR": 0.72,
+                  "colorG": 0.68,
+                  "colorB": 0.74,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "P PAUSES AND ESC LEAVES",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "playButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": 0,
+                  "offsetY": -40,
+                  "width": 240,
+                  "height": 54,
+                  "colorR": 0.8,
+                  "colorG": 0.36,
+                  "colorB": 0.1,
+                  "colorA": 1.0,
+                  "fillColorR": 0.96,
+                  "fillColorG": 0.93,
+                  "fillColorB": 0.88,
+                  "fillColorA": 1.0,
+                  "text": "PLAY",
+                  "textSize": 24,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                }
+              ]
+            },
+            {
+              "id": "overPanel",
+              "type": "panel",
+              "visible": false,
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 700,
+              "height": 340,
+              "colorR": 0.05,
+              "colorG": 0.04,
+              "colorB": 0.07,
+              "colorA": 0.86,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": "",
+              "children": [
+                {
+                  "id": "overTitle",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 44,
+                  "width": 660,
+                  "height": 50,
+                  "colorR": 1.0,
+                  "colorG": 0.66,
+                  "colorB": 0.2,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "THE FIRE IS OUT",
+                  "textSize": 38,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "overScore",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 122,
+                  "width": 660,
+                  "height": 28,
+                  "colorR": 0.96,
+                  "colorG": 0.93,
+                  "colorB": 0.88,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "SCORE 0",
+                  "textSize": 24,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "overDetail",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 166,
+                  "width": 660,
+                  "height": 20,
+                  "colorR": 0.72,
+                  "colorG": 0.68,
+                  "colorB": 0.74,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "",
+                  "textSize": 15,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "againButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": 0,
+                  "offsetY": -40,
+                  "width": 320,
+                  "height": 54,
+                  "colorR": 0.8,
+                  "colorG": 0.36,
+                  "colorB": 0.1,
+                  "colorA": 1.0,
+                  "fillColorR": 0.96,
+                  "fillColorG": 0.93,
+                  "fillColorB": 0.88,
+                  "fillColorA": 1.0,
+                  "text": "PLAY AGAIN",
+                  "textSize": 24,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                }
+              ]
+            },
+            {
+              "id": "pausePanel",
+              "type": "panel",
+              "visible": false,
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 420,
+              "height": 150,
+              "colorR": 0.05,
+              "colorG": 0.04,
+              "colorB": 0.07,
+              "colorA": 0.86,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": "",
+              "children": [
+                {
+                  "id": "pauseTitle",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 36,
+                  "width": 380,
+                  "height": 40,
+                  "colorR": 1.0,
+                  "colorG": 0.66,
+                  "colorB": 0.2,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "PAUSED",
+                  "textSize": 36,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "pauseHint",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 98,
+                  "width": 380,
+                  "height": 20,
+                  "colorR": 0.72,
+                  "colorG": 0.68,
+                  "colorB": 0.74,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "PRESS P TO CARRY ON",
+                  "textSize": 15,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": 1
+}

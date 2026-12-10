@@ -49,12 +49,15 @@ namespace hades
           v.v = uv[i][1];
           m.vertices.push_back(v);
         }
+        // Counter-clockwise seen from outside in the engine's left-handed
+        // space (x right, y up, z forward), which is what the mesh pipeline
+        // treats as front-facing and what the sphere below already emits.
         m.indices.push_back(base + 0);
+        m.indices.push_back(base + 2);
         m.indices.push_back(base + 1);
-        m.indices.push_back(base + 2);
         m.indices.push_back(base + 0);
-        m.indices.push_back(base + 2);
         m.indices.push_back(base + 3);
+        m.indices.push_back(base + 2);
       }
       return m;
     }
@@ -68,7 +71,8 @@ namespace hades
           { kHalf, 0.0f,  kHalf, 0.0f, 1.0f, 0.0f, 1.0f, 1.0f},
           {-kHalf, 0.0f,  kHalf, 0.0f, 1.0f, 0.0f, 0.0f, 1.0f},
       };
-      m.indices = {0, 2, 1, 0, 3, 2};
+      // Front face looks up (+Y), wound like the cube faces.
+      m.indices = {0, 1, 2, 0, 2, 3};
       return m;
     }
 

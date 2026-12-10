@@ -44,7 +44,7 @@ Built-in types:
 | Type | Draws | Notes |
 |------|-------|-------|
 | `panel` | solid rectangle | grouping / backgrounds |
-| `text` | stroke-font text | A–Z, digits, punctuation; `width` is the wrap width |
+| `text` | stroke-font text | A–Z, digits, punctuation; `width` is the wrap width; `textAlign` places it left (0), centre (1) or right (2) in the box |
 | `bar` | background + fill scaled by `value` (0..1) | fill uses the secondary color |
 | `button` | face + centered label, hover tint | clickable |
 

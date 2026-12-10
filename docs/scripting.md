@@ -240,6 +240,16 @@ update completes. The sequence is: stop all scripts, destroy the current world,
 load the new world from `.hades/worlds/<name>.json`, and restart scripts in the
 new world.
 
+## Quit API
+
+A script can ask the host to end the game after the current frame.
+
+```cpp
+hades::HadesAPI::requestQuit();
+```
+
+The standalone runtime closes its window, while the editor leaves play mode.
+
 ## Raycasting API
 
 `HadesAPI` provides utilities for screen-to-world raycasting:

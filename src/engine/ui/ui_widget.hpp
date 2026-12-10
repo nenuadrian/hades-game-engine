@@ -71,6 +71,10 @@ namespace hades
     std::string text;
     float textSize = 16.0f;
 
+    /// Horizontal placement of text inside the widget box (text widgets):
+    /// 0 = left, 1 = centre, 2 = right. Lines of wrapped text move together.
+    int textAlign = 0;
+
     /// Normalized 0..1 value (bar fill fraction).
     float value = 1.0f;
 

@@ -47,6 +47,10 @@ Educational and experimental. Also designed for ML/RL training through a headles
 
 **Build** — CMake, C++20, cross-platform (macOS / Linux / Windows), GoogleTest.
 
+## Example game
+
+[Ember Keeper](examples/ember-keeper/README.md) is a small arena game that ships with the engine as a complete project. It runs with `./build/HadesRuntime --project examples/ember-keeper` and opens in the editor as a workspace.
+
 ## Third-party libraries
 
 | Library | Use |

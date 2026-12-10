@@ -14,3 +14,6 @@ site/**
 __pycache__/**
 **/__pycache__/**
 build-test/**
+examples/*/.hades/script-host/**
+examples/*/.hades/compile_commands.json
+examples/*/.clangd

@@ -750,6 +750,11 @@ namespace hades
     return result;
   }
 
+  bool ScriptRuntime::consume_quit_request()
+  {
+    return HadesAPI::consumeQuitRequest();
+  }
+
   std::optional<std::string> ScriptRuntime::consume_pending_world_load()
   {
     return HadesAPI::consumePendingWorldLoad();

@@ -115,8 +115,16 @@ namespace hades
     void draw_text(const UIWidget &widget, const UIRect &rect,
                    const UIWidgetDrawParams &params, UIDrawList &out)
     {
-      out.add_text(params.effective_text(widget), rect.x, rect.y,
-                   widget.textSize, rect.w, widget_color(widget));
+      const std::string &text = params.effective_text(widget);
+      float x = rect.x;
+      if (widget.textAlign != 0)
+      {
+        float textW = 0.0f;
+        float textH = 0.0f;
+        measure_ui_text(text, widget.textSize, rect.w, textW, textH);
+        x += (rect.w - textW) * (widget.textAlign == 1 ? 0.5f : 1.0f);
+      }
+      out.add_text(text, x, rect.y, widget.textSize, rect.w, widget_color(widget));
     }
 
     void draw_bar(const UIWidget &widget, const UIRect &rect,
