@@ -27,6 +27,6 @@ COPY . .
 RUN cmake -S . -B build -G Ninja \
       -DCMAKE_BUILD_TYPE=Release \
       -DHADES_USE_BUNDLED_DEPS=OFF \
-    && cmake --build build --target hades_tests
+    && cmake --build build --target hades_tests hades_editor_smoke hades_animation_smoke
 
 CMD ["ctest", "--test-dir", "build", "--output-on-failure"]
