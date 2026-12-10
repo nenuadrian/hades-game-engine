@@ -1,0 +1,460 @@
+{
+  "entities": [
+    {
+      "id": 1,
+      "components": {
+        "name": {
+          "value": "Training"
+        },
+        "hierarchy": {
+          "children": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "parent": null
+        },
+        "world": {
+          "isDefault": false
+        }
+      }
+    },
+    {
+      "id": 2,
+      "components": {
+        "name": {
+          "value": "Camera"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "camera": {
+          "farClip": 400.0,
+          "fovY": 50.0,
+          "isMainCamera": true,
+          "nearClip": 0.1
+        },
+        "audioListener": {
+          "enabled": true,
+          "forwardX": 0.0,
+          "forwardY": 0.0,
+          "forwardZ": 1.0,
+          "upX": 0.0,
+          "upY": 1.0,
+          "upZ": 0.0
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 18.0,
+          "z": -12.0
+        },
+        "rotation3d": {
+          "qx": 0.480422,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 0.877037
+        }
+      }
+    },
+    {
+      "id": 3,
+      "components": {
+        "name": {
+          "value": "Skylight"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 20.0,
+          "z": 0.0
+        },
+        "light": {
+          "type": 0,
+          "colorR": 0.75,
+          "colorG": 0.85,
+          "colorB": 1.0,
+          "intensity": 0.9,
+          "range": 10.0,
+          "directionX": 0.3,
+          "directionY": -1.0,
+          "directionZ": 0.4,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "components": {
+        "name": {
+          "value": "Backdrop"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -3.0,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 400.0,
+          "y": 1.0,
+          "z": 400.0
+        },
+        "primitive": {
+          "type": 1
+        },
+        "meshRenderer": {
+          "baseColorR": 0.015,
+          "baseColorG": 0.02,
+          "baseColorB": 0.04,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "components": {
+        "name": {
+          "value": "Floor"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -0.5,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 24.0,
+          "y": 1.0,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.16,
+          "baseColorG": 0.2,
+          "baseColorB": 0.3,
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "components": {
+        "name": {
+          "value": "Wall North"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.3,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.6,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "components": {
+        "name": {
+          "value": "Wall South"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.3,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.6,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "components": {
+        "name": {
+          "value": "Wall East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 0.3,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.6,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "components": {
+        "name": {
+          "value": "Wall West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 0.3,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.6,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "components": {
+        "name": {
+          "value": "Rival"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.5,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 0.95,
+          "baseColorG": 0.25,
+          "baseColorB": 0.6,
+          "metallic": 0.0,
+          "roughness": 0.35,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "Rival",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/Rival.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "components": {
+        "name": {
+          "value": "Spark"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 4.0,
+          "y": 0.6,
+          "z": 2.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.6,
+          "y": 0.6,
+          "z": 0.6
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.9,
+          "baseColorB": 0.35,
+          "metallic": 0.0,
+          "roughness": 0.2,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.85,
+          "colorB": 0.45,
+          "intensity": 1.6,
+          "range": 7.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "Match",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/Match.cpp"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": 1
+}

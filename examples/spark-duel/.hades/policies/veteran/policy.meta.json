@@ -1,0 +1,35 @@
+{
+  "attachment_class": "Rival",
+  "mean_episode_reward": 7.615406513214111,
+  "run_name": "veteran",
+  "subject_entity": "Rival",
+  "total_timesteps": 2000896,
+  "trainer_config": {
+    "checkpoint_dir": ".hades/policies/veteran",
+    "checkpoint_interval": 0,
+    "eval_episodes": 5,
+    "eval_interval": 10,
+    "gae_lambda": 0.949999988079071,
+    "gamma": 0.9900000095367432,
+    "hidden_sizes": [
+      64,
+      64
+    ],
+    "num_envs": 8,
+    "ppo": {
+      "clip_epsilon": 0.20000000298023224,
+      "entropy_coeff": 0.009999999776482582,
+      "learning_rate": 0.0003000000142492354,
+      "max_grad_norm": 0.5,
+      "mini_batch_size": 64,
+      "normalize_advantages": true,
+      "num_epochs": 10,
+      "target_kl": -1.0,
+      "value_loss_coeff": 0.5
+    },
+    "rollout_length": 256,
+    "seed": 42,
+    "total_timesteps": 2000000
+  },
+  "world": "Training"
+}
