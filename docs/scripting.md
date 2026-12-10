@@ -438,6 +438,18 @@ Empty means "legacy `onUpdate`, or training-owned when inside a training host".
 8. Paste `.hades/policies/<run>/policy.pt` into the attachment's **Model Path**
    and press `Play`. The script now runs in `Inference` mode.
 
+### Training from the Command Line
+
+`HadesTrain` runs the same training headless, which suits scripts, remote machines and CI. It is built when `HADES_ENABLE_HNE_TRAINING` is on.
+
+```bash
+./build/HadesTrain --project examples/spark-duel --world Training \
+  --entity Rival --class Rival --run veteran \
+  --steps 2000000 --episode-steps 600
+```
+
+It writes `.hades/policies/<run>/policy.pt` and `policy.meta.json`, the same files as **Export Policy**. `--envs`, `--rollout`, `--hidden`, `--lr`, `--entropy`, `--gamma` and `--seed` set the PPO trainer, and `--config` reads a trainer config JSON that the other flags then override. [Spark Duel](https://github.com/nenuadrian/hades-game-engine/tree/main/examples/spark-duel) is a complete project trained this way.
+
 ### Worked Example -- PoleBalance
 
 `tests/test_project/PoleBalance.cpp` is a classic cart-pole benchmark

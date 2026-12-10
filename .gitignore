@@ -17,3 +17,4 @@ build-test/**
 examples/*/.hades/script-host/**
 examples/*/.hades/compile_commands.json
 examples/*/.clangd
+examples/*/.hades/.cache/**

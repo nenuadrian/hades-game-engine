@@ -1,0 +1,1134 @@
+{
+  "entities": [
+    {
+      "id": 1,
+      "components": {
+        "name": {
+          "value": "Arena"
+        },
+        "hierarchy": {
+          "children": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "parent": null
+        },
+        "world": {
+          "isDefault": true
+        }
+      }
+    },
+    {
+      "id": 2,
+      "components": {
+        "name": {
+          "value": "Camera"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "camera": {
+          "farClip": 400.0,
+          "fovY": 50.0,
+          "isMainCamera": true,
+          "nearClip": 0.1
+        },
+        "audioListener": {
+          "enabled": true,
+          "forwardX": 0.0,
+          "forwardY": 0.0,
+          "forwardZ": 1.0,
+          "upX": 0.0,
+          "upY": 1.0,
+          "upZ": 0.0
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 18.0,
+          "z": -12.0
+        },
+        "rotation3d": {
+          "qx": 0.480422,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 0.877037
+        }
+      }
+    },
+    {
+      "id": 3,
+      "components": {
+        "name": {
+          "value": "Skylight"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 20.0,
+          "z": 0.0
+        },
+        "light": {
+          "type": 0,
+          "colorR": 0.75,
+          "colorG": 0.85,
+          "colorB": 1.0,
+          "intensity": 0.9,
+          "range": 10.0,
+          "directionX": 0.3,
+          "directionY": -1.0,
+          "directionZ": 0.4,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        }
+      }
+    },
+    {
+      "id": 4,
+      "components": {
+        "name": {
+          "value": "Backdrop"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -3.0,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 400.0,
+          "y": 1.0,
+          "z": 400.0
+        },
+        "primitive": {
+          "type": 1
+        },
+        "meshRenderer": {
+          "baseColorR": 0.015,
+          "baseColorG": 0.02,
+          "baseColorB": 0.04,
+          "metallic": 0.0,
+          "roughness": 1.0,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 5,
+      "components": {
+        "name": {
+          "value": "Floor"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": -0.5,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 24.0,
+          "y": 1.0,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.16,
+          "baseColorG": 0.2,
+          "baseColorB": 0.3,
+          "metallic": 0.0,
+          "roughness": 0.85,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "components": {
+        "name": {
+          "value": "Wall North"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.3,
+          "z": 8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.6,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 7,
+      "components": {
+        "name": {
+          "value": "Wall South"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.3,
+          "z": -8.25
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 25.0,
+          "y": 0.6,
+          "z": 0.5
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 8,
+      "components": {
+        "name": {
+          "value": "Wall East"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 12.25,
+          "y": 0.3,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.6,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "components": {
+        "name": {
+          "value": "Wall West"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -12.25,
+          "y": 0.3,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.5,
+          "y": 0.6,
+          "z": 16.0
+        },
+        "primitive": {
+          "type": 0
+        },
+        "meshRenderer": {
+          "baseColorR": 0.22,
+          "baseColorG": 0.5,
+          "baseColorB": 0.62,
+          "metallic": 0.0,
+          "roughness": 0.6,
+          "opacity": 1.0,
+          "wireframe": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "components": {
+        "name": {
+          "value": "Player"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": -6.0,
+          "y": 0.5,
+          "z": -3.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 0.2,
+          "baseColorG": 0.85,
+          "baseColorB": 0.8,
+          "metallic": 0.0,
+          "roughness": 0.35,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "PlayerRacer",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/PlayerRacer.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "components": {
+        "name": {
+          "value": "Rival Rookie"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 6.0,
+          "y": 0.5,
+          "z": -3.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.55,
+          "baseColorB": 0.2,
+          "metallic": 0.0,
+          "roughness": 0.35,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "Rival",
+              "enabled": true,
+              "modelPath": ".hades/policies/rookie/policy.pt",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/Rival.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "components": {
+        "name": {
+          "value": "Rival Veteran"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 6.0,
+          "y": 0.5,
+          "z": 3.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 0.95,
+          "baseColorG": 0.25,
+          "baseColorB": 0.6,
+          "metallic": 0.0,
+          "roughness": 0.35,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "Rival",
+              "enabled": true,
+              "modelPath": ".hades/policies/veteran/policy.pt",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/Rival.cpp"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "components": {
+        "name": {
+          "value": "Spark"
+        },
+        "hierarchy": {
+          "children": [],
+          "parent": 1
+        },
+        "position3d": {
+          "x": 0.0,
+          "y": 0.6,
+          "z": 0.0
+        },
+        "rotation3d": {
+          "qx": 0.0,
+          "qy": 0.0,
+          "qz": 0.0,
+          "qw": 1.0
+        },
+        "scale3d": {
+          "x": 0.6,
+          "y": 0.6,
+          "z": 0.6
+        },
+        "primitive": {
+          "type": 2
+        },
+        "meshRenderer": {
+          "baseColorR": 1.0,
+          "baseColorG": 0.9,
+          "baseColorB": 0.35,
+          "metallic": 0.0,
+          "roughness": 0.2,
+          "opacity": 1.0,
+          "wireframe": false
+        },
+        "light": {
+          "type": 1,
+          "colorR": 1.0,
+          "colorG": 0.85,
+          "colorB": 0.45,
+          "intensity": 1.6,
+          "range": 7.0,
+          "directionX": 0.0,
+          "directionY": -1.0,
+          "directionZ": 0.0,
+          "innerConeAngle": 25.0,
+          "outerConeAngle": 35.0,
+          "ambientContribution": 0.05,
+          "castShadows": false,
+          "enabled": true
+        },
+        "script": {
+          "attachments": [
+            {
+              "className": "Match",
+              "enabled": true,
+              "modelPath": "",
+              "publicFieldValues": {},
+              "scriptPath": "scripts/Match.cpp"
+            }
+          ]
+        },
+        "uiCanvas": {
+          "space": 0,
+          "visible": true,
+          "referenceWidth": 400.0,
+          "referenceHeight": 200.0,
+          "worldWidth": 2.0,
+          "offsetX": 0.0,
+          "offsetY": 1.5,
+          "offsetZ": 0.0,
+          "billboard": true,
+          "maxDistance": 0.0,
+          "fadeDistance": 0.0,
+          "sortOrder": 0,
+          "widgets": [
+            {
+              "id": "playerName",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 28,
+              "offsetY": 20,
+              "width": 200,
+              "height": 20,
+              "colorR": 0.3,
+              "colorG": 0.92,
+              "colorB": 0.86,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "YOU",
+              "textSize": 16,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "playerScore",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 28,
+              "offsetY": 46,
+              "width": 120,
+              "height": 40,
+              "colorR": 0.94,
+              "colorG": 0.96,
+              "colorB": 1.0,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "0",
+              "textSize": 36,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "playerBar",
+              "type": "bar",
+              "visible": true,
+              "anchorX": 0,
+              "anchorY": 0,
+              "offsetX": 28,
+              "offsetY": 94,
+              "width": 220,
+              "height": 8,
+              "colorR": 0.12,
+              "colorG": 0.16,
+              "colorB": 0.24,
+              "colorA": 0.9,
+              "fillColorR": 0.3,
+              "fillColorG": 0.92,
+              "fillColorB": 0.86,
+              "fillColorA": 1.0,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 0.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "rivalName",
+              "type": "text",
+              "visible": true,
+              "anchorX": 1,
+              "anchorY": 0,
+              "offsetX": -28,
+              "offsetY": 20,
+              "width": 200,
+              "height": 20,
+              "colorR": 1.0,
+              "colorG": 0.42,
+              "colorB": 0.7,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "VETERAN",
+              "textSize": 16,
+              "textAlign": 2,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "rivalScore",
+              "type": "text",
+              "visible": true,
+              "anchorX": 1,
+              "anchorY": 0,
+              "offsetX": -28,
+              "offsetY": 46,
+              "width": 120,
+              "height": 40,
+              "colorR": 0.94,
+              "colorG": 0.96,
+              "colorB": 1.0,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "0",
+              "textSize": 36,
+              "textAlign": 2,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "rivalBar",
+              "type": "bar",
+              "visible": true,
+              "anchorX": 1,
+              "anchorY": 0,
+              "offsetX": -28,
+              "offsetY": 94,
+              "width": 220,
+              "height": 8,
+              "colorR": 0.12,
+              "colorG": 0.16,
+              "colorB": 0.24,
+              "colorA": 0.9,
+              "fillColorR": 1.0,
+              "fillColorG": 0.42,
+              "fillColorB": 0.7,
+              "fillColorA": 1.0,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 0.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "goalLabel",
+              "type": "text",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 0,
+              "offsetX": 0,
+              "offsetY": 22,
+              "width": 400,
+              "height": 20,
+              "colorR": 0.66,
+              "colorG": 0.72,
+              "colorB": 0.82,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "FIRST TO 10 SPARKS",
+              "textSize": 15,
+              "textAlign": 1,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "banner",
+              "type": "text",
+              "visible": false,
+              "anchorX": 0.5,
+              "anchorY": 0.3,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 600,
+              "height": 70,
+              "colorR": 1.0,
+              "colorG": 0.88,
+              "colorB": 0.4,
+              "colorA": 1.0,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 64,
+              "textAlign": 1,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": ""
+            },
+            {
+              "id": "titlePanel",
+              "type": "panel",
+              "visible": true,
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 760,
+              "height": 430,
+              "colorR": 0.03,
+              "colorG": 0.05,
+              "colorB": 0.09,
+              "colorA": 0.88,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": "",
+              "children": [
+                {
+                  "id": "titleText",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 44,
+                  "width": 720,
+                  "height": 56,
+                  "colorR": 1.0,
+                  "colorG": 0.88,
+                  "colorB": 0.4,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "SPARK DUEL",
+                  "textSize": 48,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleRule",
+                  "type": "panel",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 118,
+                  "width": 420,
+                  "height": 2,
+                  "colorR": 1.0,
+                  "colorG": 0.88,
+                  "colorB": 0.4,
+                  "colorA": 0.6,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "",
+                  "textSize": 16.0,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint1",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 146,
+                  "width": 720,
+                  "height": 20,
+                  "colorR": 0.94,
+                  "colorG": 0.96,
+                  "colorB": 1.0,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "RACE A TRAINED NEURAL NETWORK TO EACH SPARK",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint2",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 184,
+                  "width": 720,
+                  "height": 20,
+                  "colorR": 0.66,
+                  "colorG": 0.72,
+                  "colorB": 0.82,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "STEER WITH WASD OR THE ARROW KEYS",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint3",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 210,
+                  "width": 720,
+                  "height": 20,
+                  "colorR": 0.66,
+                  "colorG": 0.72,
+                  "colorB": 0.82,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "BOTH RACERS HAVE THE SAME THRUST AND DRAG",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "titleHint4",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 236,
+                  "width": 720,
+                  "height": 20,
+                  "colorR": 0.66,
+                  "colorG": 0.72,
+                  "colorB": 0.82,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "ROOKIE TRAINED FOR SECONDS AND VETERAN FOR MINUTES",
+                  "textSize": 13,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "rookieButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": -170,
+                  "offsetY": -44,
+                  "width": 300,
+                  "height": 54,
+                  "colorR": 0.85,
+                  "colorG": 0.42,
+                  "colorB": 0.12,
+                  "colorA": 1.0,
+                  "fillColorR": 0.94,
+                  "fillColorG": 0.96,
+                  "fillColorB": 1.0,
+                  "fillColorA": 1.0,
+                  "text": "1 ROOKIE",
+                  "textSize": 22,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "veteranButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": 170,
+                  "offsetY": -44,
+                  "width": 300,
+                  "height": 54,
+                  "colorR": 0.78,
+                  "colorG": 0.18,
+                  "colorB": 0.46,
+                  "colorA": 1.0,
+                  "fillColorR": 0.94,
+                  "fillColorG": 0.96,
+                  "fillColorB": 1.0,
+                  "fillColorA": 1.0,
+                  "text": "2 VETERAN",
+                  "textSize": 22,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                }
+              ]
+            },
+            {
+              "id": "resultPanel",
+              "type": "panel",
+              "visible": false,
+              "anchorX": 0.5,
+              "anchorY": 0.5,
+              "offsetX": 0,
+              "offsetY": 0,
+              "width": 700,
+              "height": 340,
+              "colorR": 0.03,
+              "colorG": 0.05,
+              "colorB": 0.09,
+              "colorA": 0.88,
+              "fillColorR": 1,
+              "fillColorG": 1,
+              "fillColorB": 1,
+              "fillColorA": 1,
+              "text": "",
+              "textSize": 16.0,
+              "textAlign": 0,
+              "value": 1.0,
+              "bindVariable": "",
+              "onClickEvent": "",
+              "children": [
+                {
+                  "id": "resultTitle",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 44,
+                  "width": 660,
+                  "height": 50,
+                  "colorR": 1.0,
+                  "colorG": 0.88,
+                  "colorB": 0.4,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "YOU WIN",
+                  "textSize": 40,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "resultDetail",
+                  "type": "text",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 0,
+                  "offsetX": 0,
+                  "offsetY": 126,
+                  "width": 660,
+                  "height": 28,
+                  "colorR": 0.94,
+                  "colorG": 0.96,
+                  "colorB": 1.0,
+                  "colorA": 1.0,
+                  "fillColorR": 1,
+                  "fillColorG": 1,
+                  "fillColorB": 1,
+                  "fillColorA": 1,
+                  "text": "",
+                  "textSize": 22,
+                  "textAlign": 1,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "rematchButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": -160,
+                  "offsetY": -44,
+                  "width": 280,
+                  "height": 54,
+                  "colorR": 0.14,
+                  "colorG": 0.55,
+                  "colorB": 0.56,
+                  "colorA": 1.0,
+                  "fillColorR": 0.94,
+                  "fillColorG": 0.96,
+                  "fillColorB": 1.0,
+                  "fillColorA": 1.0,
+                  "text": "REMATCH",
+                  "textSize": 22,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                },
+                {
+                  "id": "menuButton",
+                  "type": "button",
+                  "visible": true,
+                  "anchorX": 0.5,
+                  "anchorY": 1,
+                  "offsetX": 160,
+                  "offsetY": -44,
+                  "width": 280,
+                  "height": 54,
+                  "colorR": 0.22,
+                  "colorG": 0.28,
+                  "colorB": 0.4,
+                  "colorA": 1.0,
+                  "fillColorR": 0.94,
+                  "fillColorG": 0.96,
+                  "fillColorB": 1.0,
+                  "fillColorA": 1.0,
+                  "text": "MENU",
+                  "textSize": 22,
+                  "textAlign": 0,
+                  "value": 1.0,
+                  "bindVariable": "",
+                  "onClickEvent": ""
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": 1
+}

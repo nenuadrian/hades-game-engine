@@ -373,6 +373,21 @@ hades_stage_windows_runtime_dlls(HadesRuntime)
 hades_configure_script_host(HadesRuntime)
 
 # ---------------------------------------------------------------------------
+# HadesTrain headless trainer
+# ---------------------------------------------------------------------------
+# Command-line counterpart of the editor's Neural Training panel: trains a
+# NeuralScript in a saved world and exports the policy.
+if(HADES_ENABLE_HNE_TRAINING AND TARGET hne_training)
+  add_executable(HadesTrain "${SRC_DIR}/tools/train_main.cpp")
+  hades_configure_cxx_standard(HadesTrain PRIVATE)
+  target_include_directories(HadesTrain PRIVATE "${SRC_DIR}" "${CMAKE_BINARY_DIR}/generated")
+  target_link_libraries(HadesTrain PRIVATE HadesEngine hne_training CLI11::CLI11)
+  target_compile_definitions(HadesTrain PRIVATE HADES_HAS_HNE_TRAINING=1)
+  hades_stage_windows_runtime_dlls(HadesTrain)
+  hades_configure_script_host(HadesTrain)
+endif()
+
+# ---------------------------------------------------------------------------
 # Tests
 # ---------------------------------------------------------------------------
 # Tests reference a few editor-specific sources (workspace manager, settings,
@@ -393,6 +408,9 @@ target_link_libraries(hades_tests PRIVATE HadesEngine gtest_main)
 # worlds, Blueprint assets) can be validated against the live engine.
 target_compile_definitions(
   hades_tests PRIVATE "HADES_TEST_PROJECT_DIR=\"${CMAKE_SOURCE_DIR}/tests/test_project\"")
+# And the example games, which the tests drive the way the runtime does.
+target_compile_definitions(
+  hades_tests PRIVATE "HADES_EXAMPLES_DIR=\"${CMAKE_SOURCE_DIR}/examples\"")
 
 if(HADES_ENABLE_HNE_TRAINING AND TARGET hne_training)
   target_link_libraries(hades_tests PRIVATE hne_training)
