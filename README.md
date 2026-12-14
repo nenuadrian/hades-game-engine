@@ -13,9 +13,13 @@ A C++ 3D game engine with a Vulkan renderer, in-process C++ scripting, spatial a
 Educational and experimental. Also designed for ML/RL training through a headless mode and a REST API.
 
 ## Features
+
 <p align="center">
+  
 ![A tour of the editor, from the Ember Keeper scene through play mode to a Blueprint running live](docs/assets/hades-tour.gif)
+  
 </p>
+
 The editor recorded this tour of the [Ember Keeper](examples/ember-keeper) example by playing a scripted sequence of steps, which `scripts/capture_docs_media.sh` runs again whenever the editor changes.
 
 ![scripts](assets/scripts.jpg)
