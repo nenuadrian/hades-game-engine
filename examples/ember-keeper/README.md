@@ -32,4 +32,6 @@ The world lives in `.hades/worlds/Arena.json` and holds the floor, walls, lights
 - `PlayerController.cpp` turns keyboard input into movement and the dash.
 - `CameraRig.cpp` eases the camera towards the player and shakes it on a hit.
 
+A Blueprint, `Blueprints/BrazierBob.hbp`, bobs the four braziers in the corners on a sine wave and turns them slowly. The braziers share the asset with a different `Phase` override apiece, which keeps them out of step, and the graph shows how a Blueprint and C++ scripts sit side by side in one project.
+
 The scripts share state through `GameState.hpp`, which works because the engine compiles the scripts of a project into one library. Sound effects come from the procedural `hades::Audio::playSfxr` presets, which means the project ships without asset files.

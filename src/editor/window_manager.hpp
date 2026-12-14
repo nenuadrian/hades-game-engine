@@ -17,6 +17,7 @@
 #include "../engine/blueprint/blueprint_runtime.hpp"
 #include "../engine/core/events/event_bus.hpp"
 #include "../engine/runtime/script_runtime.hpp"
+#include "capture_tour.hpp"
 #include "detached_play_window.hpp"
 #include "editor.hpp"
 #include "workspace_manager.hpp"
@@ -60,7 +61,8 @@ namespace hades
     public:
       bool init(SDL_Window *window, Renderer &renderer, bool enableViewports = false);
       void process_event(const SDL_Event &event);
-      void begin_frame();
+      /// `tour`, when set, supplies the timestep and the mouse for this frame.
+      void begin_frame(const CaptureTour *tour = nullptr);
       void render();
       void close();
       ~ImGuiSession();
@@ -131,10 +133,19 @@ namespace hades
     void update_window_title();
     bool init();
     void render_frame();
+    void bind_tour_host();
+    bool select_entity_by_name(const std::string &name);
+
+    CaptureTour tour_;
+    CaptureTour::Host tourHost_;
 
   public:
     WindowManager();
     ~WindowManager();
+
+    /// Runs `tourFile` once the editor starts, saving frames into
+    /// `outputDirectory`. Call before run().
+    bool load_tour(const std::filesystem::path &tourFile, const std::filesystem::path &outputDirectory, std::string *errorMessage);
 
     int run();
   };

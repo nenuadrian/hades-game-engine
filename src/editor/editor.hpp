@@ -148,6 +148,35 @@ namespace hades
     /// Called after in-editor file operations and when the editor window
     /// regains focus (files may have changed on disk in the meantime).
     void invalidate_workspace_cache();
+    /// Switches the scene viewport between the editor camera and the Game
+    /// View, as its toolbar toggle does.
+    void set_scene_game_view(bool enabled) { sceneGameView_ = enabled; }
+
+    /// The orbit camera of the scene viewport, in the same terms the viewport
+    /// stores it (a target point, a distance, and yaw and pitch in degrees).
+    struct SceneCameraPose
+    {
+      float targetX = 0.0f;
+      float targetY = 0.0f;
+      float targetZ = 0.0f;
+      float distance = 1.0f;
+      float yawDegrees = 0.0f;
+      float pitchDegrees = 0.0f;
+    };
+    SceneCameraPose scene_camera_pose() const
+    {
+      return {sceneCameraTargetX_, sceneCameraTargetY_, sceneCameraTargetZ_,
+              sceneCameraDistance_, sceneCameraYawDegrees_, sceneCameraPitchDegrees_};
+    }
+    void set_scene_camera_pose(const SceneCameraPose &pose)
+    {
+      sceneCameraTargetX_ = pose.targetX;
+      sceneCameraTargetY_ = pose.targetY;
+      sceneCameraTargetZ_ = pose.targetZ;
+      sceneCameraDistance_ = pose.distance;
+      sceneCameraYawDegrees_ = pose.yawDegrees;
+      sceneCameraPitchDegrees_ = pose.pitchDegrees;
+    }
 
   private:
     bool dockLayoutInitialized = false;

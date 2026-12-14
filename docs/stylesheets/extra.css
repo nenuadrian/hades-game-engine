@@ -1,0 +1,11 @@
+/* Let the content use the full width of the window instead of Material's 61rem cap. */
+.md-grid {
+  max-width: none;
+}
+
+/* Screenshots and the homepage animation span the column and keep their aspect ratio. */
+.md-typeset img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

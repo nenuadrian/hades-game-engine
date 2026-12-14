@@ -13,7 +13,9 @@ Educational and experimental. Also designed for ML/RL training through a headles
 
 ## Features
 
-![editor](assets/editor.png)
+![A tour of the editor, from the Ember Keeper scene through play mode to a Blueprint running live](assets/hades-tour.gif)
+
+The editor recorded this animation by playing a scripted tour of the [Ember Keeper](https://github.com/nenuadrian/hades-game-engine/tree/main/examples/ember-keeper) example, and [Screenshots and animation](media.md) explains how to record it again after the editor changes.
 
 **Rendering** — Vulkan renderer with swapchain, frame sync, and validation layers; ImGui with docking/multi-viewport; software-rasterised model preview; vector-based 3D text.
 

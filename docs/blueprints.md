@@ -7,6 +7,10 @@ Engine popularised. Graphs are authored in the editor, compiled to a flat
 instruction form, and executed by a small VM alongside the C++ scripting
 runtime.
 
+![The BrazierBob Blueprint of Ember Keeper open in the editor while the game runs](assets/blueprints.png)
+
+The screenshot shows `BrazierBob`, the Blueprint that bobs and turns the four braziers of the Ember Keeper example, open while the game runs, with the execution wire that fired lit up and the live values of the braziers listed under Details.
+
 ## Concepts
 
 | Concept | What it is |

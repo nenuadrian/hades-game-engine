@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "name": "BrazierBob",
+  "description": "Bobs a brazier on a sine wave and turns it slowly, so the arena corners feel alive.",
+  "nextNodeId": 20,
+  "variables": [
+    {
+      "name": "BobHeight",
+      "type": "float",
+      "default": 0.18,
+      "exposed": true,
+      "tooltip": "How far the brazier rises and falls, in units."
+    },
+    {
+      "name": "BobSpeed",
+      "type": "float",
+      "default": 2.2,
+      "exposed": true,
+      "tooltip": "Radians per second of the bob."
+    },
+    {
+      "name": "Phase",
+      "type": "float",
+      "default": 0.0,
+      "exposed": true,
+      "tooltip": "Offset so neighbouring braziers move out of step."
+    },
+    {
+      "name": "Home",
+      "type": "vector",
+      "default": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "exposed": false
+    }
+  ],
+  "functions": [],
+  "graph": {
+    "nodes": [
+      {
+        "id": 1,
+        "type": "event.begin_play",
+        "x": -760.0,
+        "y": -340.0,
+        "comment": "Remember where the brazier stands"
+      },
+      {
+        "id": 2,
+        "type": "transform.get_position",
+        "x": -760.0,
+        "y": -220.0
+      },
+      {
+        "id": 3,
+        "type": "variable.set",
+        "x": -440.0,
+        "y": -340.0,
+        "config": {
+          "variable": "Home"
+        }
+      },
+      {
+        "id": 4,
+        "type": "event.tick",
+        "x": -760.0,
+        "y": -40.0,
+        "comment": "Bob on a sine wave and turn slowly"
+      },
+      {
+        "id": 5,
+        "type": "time.seconds",
+        "x": -760.0,
+        "y": 100.0
+      },
+      {
+        "id": 6,
+        "type": "variable.get",
+        "x": -760.0,
+        "y": 200.0,
+        "config": {
+          "variable": "BobSpeed"
+        }
+      },
+      {
+        "id": 7,
+        "type": "math.multiply",
+        "x": -520.0,
+        "y": 120.0
+      },
+      {
+        "id": 8,
+        "type": "variable.get",
+        "x": -520.0,
+        "y": 250.0,
+        "config": {
+          "variable": "Phase"
+        }
+      },
+      {
+        "id": 9,
+        "type": "math.add",
+        "x": -300.0,
+        "y": 140.0
+      },
+      {
+        "id": 10,
+        "type": "math.sin",
+        "x": -100.0,
+        "y": 140.0
+      },
+      {
+        "id": 11,
+        "type": "variable.get",
+        "x": -100.0,
+        "y": 250.0,
+        "config": {
+          "variable": "BobHeight"
+        }
+      },
+      {
+        "id": 12,
+        "type": "math.multiply",
+        "x": 100.0,
+        "y": 150.0
+      },
+      {
+        "id": 13,
+        "type": "vector.make",
+        "x": 300.0,
+        "y": 150.0
+      },
+      {
+        "id": 14,
+        "type": "variable.get",
+        "x": 300.0,
+        "y": 40.0,
+        "config": {
+          "variable": "Home"
+        }
+      },
+      {
+        "id": 15,
+        "type": "vector.add",
+        "x": 520.0,
+        "y": 80.0
+      },
+      {
+        "id": 16,
+        "type": "transform.set_position",
+        "x": 740.0,
+        "y": -40.0
+      },
+      {
+        "id": 17,
+        "type": "math.multiply",
+        "x": 520.0,
+        "y": 300.0,
+        "defaults": {
+          "b": {
+            "type": "float",
+            "value": 45.0
+          }
+        }
+      },
+      {
+        "id": 18,
+        "type": "vector.make",
+        "x": 740.0,
+        "y": 300.0
+      },
+      {
+        "id": 19,
+        "type": "transform.set_rotation",
+        "x": 980.0,
+        "y": -40.0
+      }
+    ],
+    "links": [
+      {
+        "kind": "exec",
+        "from": {
+          "node": 1,
+          "pin": "exec"
+        },
+        "to": {
+          "node": 3,
+          "pin": "exec"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 2,
+          "pin": "position"
+        },
+        "to": {
+          "node": 3,
+          "pin": "value"
+        }
+      },
+      {
+        "kind": "exec",
+        "from": {
+          "node": 4,
+          "pin": "exec"
+        },
+        "to": {
+          "node": 16,
+          "pin": "exec"
+        }
+      },
+      {
+        "kind": "exec",
+        "from": {
+          "node": 16,
+          "pin": "then"
+        },
+        "to": {
+          "node": 19,
+          "pin": "exec"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 5,
+          "pin": "seconds"
+        },
+        "to": {
+          "node": 7,
+          "pin": "a"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 6,
+          "pin": "value"
+        },
+        "to": {
+          "node": 7,
+          "pin": "b"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 7,
+          "pin": "result"
+        },
+        "to": {
+          "node": 9,
+          "pin": "a"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 8,
+          "pin": "value"
+        },
+        "to": {
+          "node": 9,
+          "pin": "b"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 9,
+          "pin": "result"
+        },
+        "to": {
+          "node": 10,
+          "pin": "radians"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 10,
+          "pin": "result"
+        },
+        "to": {
+          "node": 12,
+          "pin": "a"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 11,
+          "pin": "value"
+        },
+        "to": {
+          "node": 12,
+          "pin": "b"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 12,
+          "pin": "result"
+        },
+        "to": {
+          "node": 13,
+          "pin": "y"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 14,
+          "pin": "value"
+        },
+        "to": {
+          "node": 15,
+          "pin": "a"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 13,
+          "pin": "vector"
+        },
+        "to": {
+          "node": 15,
+          "pin": "b"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 15,
+          "pin": "result"
+        },
+        "to": {
+          "node": 16,
+          "pin": "position"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 5,
+          "pin": "seconds"
+        },
+        "to": {
+          "node": 17,
+          "pin": "a"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 17,
+          "pin": "result"
+        },
+        "to": {
+          "node": 18,
+          "pin": "y"
+        }
+      },
+      {
+        "kind": "data",
+        "from": {
+          "node": 18,
+          "pin": "vector"
+        },
+        "to": {
+          "node": 19,
+          "pin": "eulerDegrees"
+        }
+      }
+    ]
+  }
+}

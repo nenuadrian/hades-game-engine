@@ -12,6 +12,10 @@ The same widgets render everywhere a scene renders: the standalone runtime
 World-space canvases also draw in the editing Scene View so they can be
 authored in place; screen-space canvases stay out of edit-mode viewports.
 
+![The Ember Keeper HUD in the Game View of the editor, at the start of wave 2](assets/game-ui.png)
+
+Ember Keeper draws its HUD with these widgets, from a screen-space canvas on its `Game` entity that holds the score, the wave, the best score and the lives along the top with the dash meter at the bottom, which `GameDirector.cpp` updates through `hades::UI` as the game runs.
+
 ## Canvases
 
 Everything hangs off a **UI Canvas** component (`UICanvasComponent`,

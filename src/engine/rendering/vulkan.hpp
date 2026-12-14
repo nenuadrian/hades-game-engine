@@ -88,6 +88,8 @@ namespace hades
     };
     std::vector<PendingTargetRender> pending_target_renders_;
     uint32_t frame_counter_ = 0;
+    std::vector<std::string> pending_capture_paths_;
+    bool swapchain_supports_capture_ = false;
 
     void destroy();
     bool IsExtensionAvailable(const ImVector<VkExtensionProperties> &properties, const char *extension);
@@ -142,6 +144,7 @@ namespace hades
     bool resize_scene_target(SceneTargetHandle target, int width, int height) override;
     void *render_scene_to_target(SceneTargetHandle target, const RenderList &list) override;
     void release_scene_target(SceneTargetHandle target) override;
+    void request_frame_capture(const std::string &path) override;
 
   private:
     VkFormat selectDepthFormat() const;
@@ -152,6 +155,9 @@ namespace hades
     /// The UI pipeline draws inside the same render passes as the mesh
     /// pipeline, so a null pointer simply skips UI drawing.
     VulkanUiPipeline *uiPipelineForRecording();
+    /// Records a copy of the backbuffer into a host-visible buffer once the
+    /// render pass has ended, and writes it out after the submit completes.
+    void capture_backbuffer(Vulkan_Frame *frame);
   };
 
 }

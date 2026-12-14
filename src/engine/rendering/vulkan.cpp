@@ -627,6 +627,160 @@ namespace hades
       err = vkQueueSubmit(g_Queue, 1, &info, fd->Fence);
       check_vk_result(err);
     }
+
+    if (!pending_capture_paths_.empty())
+    {
+      capture_backbuffer(fd);
+    }
+  }
+
+  void VulkanRenderer::request_frame_capture(const std::string &path)
+  {
+    pending_capture_paths_.push_back(path);
+  }
+
+  void VulkanRenderer::capture_backbuffer(Vulkan_Frame *frame)
+  {
+    const std::vector<std::string> paths = std::move(pending_capture_paths_);
+    pending_capture_paths_.clear();
+    if (!swapchain_supports_capture_)
+    {
+      Log::warn_tagged("renderer", "frame capture skipped: the swapchain cannot be read back");
+      return;
+    }
+
+    const auto width = static_cast<uint32_t>(g_MainWindowData.Width);
+    const auto height = static_cast<uint32_t>(g_MainWindowData.Height);
+    const VkDeviceSize size = static_cast<VkDeviceSize>(width) * height * 4;
+
+    // The capture runs once per saved frame, so a blocking copy through a
+    // throwaway buffer keeps it simple and leaves the frame loop untouched.
+    VkBuffer buffer = VK_NULL_HANDLE;
+    VkDeviceMemory memory = VK_NULL_HANDLE;
+    {
+      VkBufferCreateInfo info = {};
+      info.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
+      info.size = size;
+      info.usage = VK_BUFFER_USAGE_TRANSFER_DST_BIT;
+      info.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+      check_vk_result(vkCreateBuffer(g_Device, &info, g_Allocator, &buffer));
+
+      VkMemoryRequirements requirements;
+      vkGetBufferMemoryRequirements(g_Device, buffer, &requirements);
+      VkPhysicalDeviceMemoryProperties properties;
+      vkGetPhysicalDeviceMemoryProperties(g_PhysicalDevice, &properties);
+      const VkMemoryPropertyFlags wanted =
+          VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT;
+      uint32_t typeIndex = UINT32_MAX;
+      for (uint32_t i = 0; i < properties.memoryTypeCount; ++i)
+      {
+        if ((requirements.memoryTypeBits & (1u << i)) != 0 &&
+            (properties.memoryTypes[i].propertyFlags & wanted) == wanted)
+        {
+          typeIndex = i;
+          break;
+        }
+      }
+      if (typeIndex == UINT32_MAX)
+      {
+        vkDestroyBuffer(g_Device, buffer, g_Allocator);
+        Log::warn_tagged("renderer", "frame capture skipped: no host-visible memory type");
+        return;
+      }
+
+      VkMemoryAllocateInfo allocInfo = {};
+      allocInfo.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+      allocInfo.allocationSize = requirements.size;
+      allocInfo.memoryTypeIndex = typeIndex;
+      check_vk_result(vkAllocateMemory(g_Device, &allocInfo, g_Allocator, &memory));
+      check_vk_result(vkBindBufferMemory(g_Device, buffer, memory, 0));
+    }
+
+    // The frame was submitted with its fence, so wait for it and reuse its
+    // command pool for the copy before the next frame resets it anyway.
+    check_vk_result(vkWaitForFences(g_Device, 1, &frame->Fence, VK_TRUE, UINT64_MAX));
+
+    VkCommandBufferAllocateInfo allocInfo = {};
+    allocInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
+    allocInfo.commandPool = frame->CommandPool;
+    allocInfo.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+    allocInfo.commandBufferCount = 1;
+    VkCommandBuffer cmd = VK_NULL_HANDLE;
+    check_vk_result(vkAllocateCommandBuffers(g_Device, &allocInfo, &cmd));
+
+    VkCommandBufferBeginInfo beginInfo = {};
+    beginInfo.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+    beginInfo.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+    check_vk_result(vkBeginCommandBuffer(cmd, &beginInfo));
+
+    VkImageMemoryBarrier barrier = {};
+    barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+    barrier.srcAccessMask = VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT;
+    barrier.dstAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+    barrier.oldLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+    barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+    barrier.image = frame->Backbuffer;
+    barrier.subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+    vkCmdPipelineBarrier(
+        cmd, VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT,
+        0, 0, nullptr, 0, nullptr, 1, &barrier);
+
+    VkBufferImageCopy region = {};
+    region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 0, 1};
+    region.imageExtent = {width, height, 1};
+    vkCmdCopyImageToBuffer(cmd, frame->Backbuffer, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, buffer, 1, &region);
+
+    barrier.srcAccessMask = VK_ACCESS_TRANSFER_READ_BIT;
+    barrier.dstAccessMask = 0;
+    barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL;
+    barrier.newLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+    vkCmdPipelineBarrier(
+        cmd, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,
+        0, 0, nullptr, 0, nullptr, 1, &barrier);
+    check_vk_result(vkEndCommandBuffer(cmd));
+
+    VkSubmitInfo submit = {};
+    submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+    submit.commandBufferCount = 1;
+    submit.pCommandBuffers = &cmd;
+    check_vk_result(vkQueueSubmit(g_Queue, 1, &submit, VK_NULL_HANDLE));
+    check_vk_result(vkQueueWaitIdle(g_Queue));
+    vkFreeCommandBuffers(g_Device, frame->CommandPool, 1, &cmd);
+
+    void *mapped = nullptr;
+    check_vk_result(vkMapMemory(g_Device, memory, 0, size, 0, &mapped));
+    const bool bgra = g_MainWindowData.SurfaceFormat.format == VK_FORMAT_B8G8R8A8_UNORM ||
+                      g_MainWindowData.SurfaceFormat.format == VK_FORMAT_B8G8R8A8_SRGB;
+    SDL_Surface *surface = SDL_CreateRGBSurfaceWithFormat(
+        0, static_cast<int>(width), static_cast<int>(height), 24, SDL_PIXELFORMAT_RGB24);
+    if (surface != nullptr)
+    {
+      const auto *source = static_cast<const unsigned char *>(mapped);
+      for (uint32_t y = 0; y < height; ++y)
+      {
+        auto *row = static_cast<unsigned char *>(surface->pixels) + static_cast<size_t>(y) * surface->pitch;
+        for (uint32_t x = 0; x < width; ++x)
+        {
+          const unsigned char *pixel = source + (static_cast<size_t>(y) * width + x) * 4;
+          row[x * 3 + 0] = bgra ? pixel[2] : pixel[0];
+          row[x * 3 + 1] = pixel[1];
+          row[x * 3 + 2] = bgra ? pixel[0] : pixel[2];
+        }
+      }
+      for (const std::string &path : paths)
+      {
+        if (SDL_SaveBMP(surface, path.c_str()) != 0)
+        {
+          Log::warn_tagged("renderer", "frame capture could not write %s: %s", path.c_str(), SDL_GetError());
+        }
+      }
+      SDL_FreeSurface(surface);
+    }
+    vkUnmapMemory(g_Device, memory);
+    vkDestroyBuffer(g_Device, buffer, g_Allocator);
+    vkFreeMemory(g_Device, memory, g_Allocator);
   }
 
   void VulkanRenderer::FramePresent()
@@ -785,6 +939,13 @@ namespace hades
       VkSurfaceCapabilitiesKHR cap;
       err = vkGetPhysicalDeviceSurfaceCapabilitiesKHR(physical_device, g_MainWindowData.Surface, &cap);
       check_vk_result(err);
+      // Frame capture copies the backbuffer out, which needs transfer-source
+      // usage. Surfaces almost always allow it, and capture is skipped if not.
+      swapchain_supports_capture_ = (cap.supportedUsageFlags & VK_IMAGE_USAGE_TRANSFER_SRC_BIT) != 0;
+      if (swapchain_supports_capture_)
+      {
+        info.imageUsage |= VK_IMAGE_USAGE_TRANSFER_SRC_BIT;
+      }
       if (info.minImageCount < cap.minImageCount)
       {
         info.minImageCount = cap.minImageCount;
