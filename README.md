@@ -5,7 +5,7 @@
 [![Docker test image](https://github.com/nenuadrian/hades-game-engine/actions/workflows/docker-build.yml/badge.svg)](https://github.com/nenuadrian/hades-game-engine/actions/workflows/docker-build.yml)
 
 <p align="center">
-  <img src="https://github.com/nenuadrian/hades-game-engine/raw/main/docs/logo.png" alt="Hades Game Engine Logo" width="150">
+  <img src="https://github.com/nenuadrian/hades-game-engine/raw/main/docs/logo.png" alt="Hades Game Engine Logo" width="50">
 </p>
 
 A C++ 3D game engine with a Vulkan renderer, in-process C++ scripting, spatial audio, and an ImGui-based editor. Built around a custom Entity-Component-System.
@@ -13,9 +13,9 @@ A C++ 3D game engine with a Vulkan renderer, in-process C++ scripting, spatial a
 Educational and experimental. Also designed for ML/RL training through a headless mode and a REST API.
 
 ## Features
-
+<p align="center">
 ![A tour of the editor, from the Ember Keeper scene through play mode to a Blueprint running live](docs/assets/hades-tour.gif)
-
+</p>
 The editor recorded this tour of the [Ember Keeper](examples/ember-keeper) example by playing a scripted sequence of steps, which `scripts/capture_docs_media.sh` runs again whenever the editor changes.
 
 ![scripts](assets/scripts.jpg)
