@@ -13,6 +13,8 @@
 
 #include <SDL.h>
 
+#include "blueprint/blueprint_editor_panel.hpp"
+#include "../engine/components/name_component.hpp"
 #include "native_dialogs.hpp"
 #include "IconsFontAwesome6.h"
 #include "imgui.h"
@@ -505,7 +507,7 @@ namespace hades
     ImGui_ImplSDL2_ProcessEvent(&event);
   }
 
-  void WindowManager::ImGuiSession::begin_frame()
+  void WindowManager::ImGuiSession::begin_frame(const CaptureTour *tour)
   {
     if (!initialized || context_ == nullptr)
     {
@@ -515,6 +517,22 @@ namespace hades
     ImGui::SetCurrentContext(context_);
     renderer_->start_imgui_frame();
     ImGui_ImplSDL2_NewFrame();
+    if (tour != nullptr && tour->active())
+    {
+      // Queued after the backend's own events, so the synthetic pointer wins
+      // over wherever the real mouse happens to be.
+      ImGuiIO &io = ImGui::GetIO();
+      const CaptureTour::MouseState &mouse = tour->mouse();
+      io.DeltaTime = tour->timestep();
+      io.AddMousePosEvent(mouse.x, mouse.y);
+      io.AddMouseButtonEvent(ImGuiMouseButton_Left, mouse.leftDown);
+      io.AddMouseButtonEvent(ImGuiMouseButton_Right, mouse.rightDown);
+      io.AddKeyEvent(ImGuiMod_Ctrl, mouse.ctrlDown);
+      if (mouse.wheel != 0.0f)
+      {
+        io.AddMouseWheelEvent(0.0f, mouse.wheel);
+      }
+    }
     ImGui::NewFrame();
   }
 
@@ -1279,8 +1297,8 @@ namespace hades
         EDITOR_WINDOW_TITLE,
         SDL_WINDOWPOS_CENTERED,
         SDL_WINDOWPOS_CENTERED,
-        EDITOR_WINDOW_WIDTH,
-        EDITOR_WINDOW_HEIGHT,
+        tour_.active() ? tour_.window_width() : EDITOR_WINDOW_WIDTH,
+        tour_.active() ? tour_.window_height() : EDITOR_WINDOW_HEIGHT,
         window_flags));
     if (window == nullptr)
     {
@@ -1517,7 +1535,11 @@ namespace hades
     }
     {
       HADES_FRAME_METRIC_SCOPE("imgui_begin");
-      imgui_session.begin_frame();
+      imgui_session.begin_frame(tour_.active() ? &tour_ : nullptr);
+    }
+    if (tour_.active())
+    {
+      tour_.update(tourHost_);
     }
 
     ImGuiIO &io = ImGui::GetIO();
@@ -1745,6 +1767,7 @@ namespace hades
       }
     }
 
+    tour_.draw_cursor();
     {
       HADES_FRAME_METRIC_SCOPE("imgui_render");
       imgui_session.render();
@@ -1755,6 +1778,92 @@ namespace hades
     }
 
     HADES_FRAME_METRIC_END_FRAME();
+  }
+
+  bool WindowManager::load_tour(
+      const std::filesystem::path &tourFile,
+      const std::filesystem::path &outputDirectory,
+      std::string *errorMessage)
+  {
+    if (!tour_.load(tourFile, outputDirectory, errorMessage))
+    {
+      return false;
+    }
+    bind_tour_host();
+    return true;
+  }
+
+  bool WindowManager::select_entity_by_name(const std::string &name)
+  {
+    for (const Entity::EntityId entity : entityManager.getActiveEntities())
+    {
+      if (componentManager.hasComponent<NameComponent>(entity) &&
+          componentManager.getComponent<NameComponent>(entity).value == name)
+      {
+        editor.state.selectedEntity = entity;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  void WindowManager::bind_tour_host()
+  {
+    tourHost_.openWorkspace = [this](const std::string &path)
+    {
+      open_workspace(path);
+      return workspaceManager.has_current_workspace();
+    };
+    tourHost_.selectEntity = [this](const std::string &name)
+    { return select_entity_by_name(name); };
+    tourHost_.showPlugin = [this](const std::string &pluginId)
+    { editor.show_plugin(pluginId); };
+    tourHost_.hidePlugin = [this](const std::string &pluginId)
+    {
+      if (EditorPlugin *plugin = editor.find_plugin(pluginId))
+      {
+        plugin->set_visible(editor, false);
+      }
+    };
+    tourHost_.openBlueprint = [this](const std::string &relativePath)
+    {
+      request_blueprint_editor_open(relativePath);
+      editor.show_plugin(kBlueprintEditorPluginId);
+    };
+    tourHost_.setPlaying = [this](bool play)
+    { editor.state.pendingPlayAction = play ? EditorPlayAction::Start : EditorPlayAction::Stop; };
+    tourHost_.isPlaying = [this]()
+    { return editor.state.isPlaying; };
+    tourHost_.setGameView = [this](bool enabled)
+    { editor.set_scene_game_view(enabled); };
+    tourHost_.getCamera = [this]()
+    {
+      const Editor::SceneCameraPose pose = editor.scene_camera_pose();
+      return std::array<float, 6>{pose.targetX, pose.targetY, pose.targetZ, pose.distance, pose.yawDegrees, pose.pitchDegrees};
+    };
+    tourHost_.setCamera = [this](const std::array<float, 6> &pose)
+    { editor.set_scene_camera_pose({pose[0], pose[1], pose[2], pose[3], pose[4], pose[5]}); };
+    tourHost_.captureFrame = [this](const std::string &path)
+    { renderer->request_frame_capture(path); };
+    tourHost_.logPositions = [this](const std::string &prefix)
+    {
+      for (const Entity::EntityId entity : entityManager.getActiveEntities())
+      {
+        if (!componentManager.hasComponent<NameComponent>(entity) ||
+            !componentManager.hasComponent<PositionComponent3D>(entity))
+        {
+          continue;
+        }
+        const std::string &name = componentManager.getComponent<NameComponent>(entity).value;
+        if (name.rfind(prefix, 0) == 0)
+        {
+          const auto &position = componentManager.getComponent<PositionComponent3D>(entity);
+          Log::info_tagged("tour", "%s at %.2f %.2f %.2f", name.c_str(), position.x, position.y, position.z);
+        }
+      }
+    };
+    tourHost_.quit = [this]()
+    { running = false; };
   }
 
   int WindowManager::run()

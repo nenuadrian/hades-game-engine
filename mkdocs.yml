@@ -45,6 +45,7 @@ nav:
     - Class Relationships: generated/class-relationships.md
   - Frame Metrics: metrics.md
   - Release Process: release.md
+  - Screenshots and Animation: media.md
 
 markdown_extensions:
   - admonition
@@ -58,6 +59,9 @@ markdown_extensions:
         - name: mermaid
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_css:
+  - stylesheets/extra.css
 
 extra:
   generator: false

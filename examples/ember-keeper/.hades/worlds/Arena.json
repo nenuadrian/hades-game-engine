@@ -450,6 +450,17 @@
           "ambientContribution": 0.05,
           "castShadows": false,
           "enabled": true
+        },
+        "blueprint": {
+          "attachments": [
+            {
+              "assetPath": "Blueprints/BrazierBob.hbp",
+              "enabled": true,
+              "variableOverrides": {
+                "Phase": "0"
+              }
+            }
+          ]
         }
       }
     },
@@ -546,6 +557,17 @@
           "ambientContribution": 0.05,
           "castShadows": false,
           "enabled": true
+        },
+        "blueprint": {
+          "attachments": [
+            {
+              "assetPath": "Blueprints/BrazierBob.hbp",
+              "enabled": true,
+              "variableOverrides": {
+                "Phase": "1.57"
+              }
+            }
+          ]
         }
       }
     },
@@ -642,6 +664,17 @@
           "ambientContribution": 0.05,
           "castShadows": false,
           "enabled": true
+        },
+        "blueprint": {
+          "attachments": [
+            {
+              "assetPath": "Blueprints/BrazierBob.hbp",
+              "enabled": true,
+              "variableOverrides": {
+                "Phase": "3.14"
+              }
+            }
+          ]
         }
       }
     },
@@ -738,6 +771,17 @@
           "ambientContribution": 0.05,
           "castShadows": false,
           "enabled": true
+        },
+        "blueprint": {
+          "attachments": [
+            {
+              "assetPath": "Blueprints/BrazierBob.hbp",
+              "enabled": true,
+              "variableOverrides": {
+                "Phase": "4.71"
+              }
+            }
+          ]
         }
       }
     },

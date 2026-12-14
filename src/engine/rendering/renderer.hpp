@@ -1,6 +1,8 @@
 #ifndef RENDERER_H
 #define RENDERER_H
 
+#include <string>
+
 struct SDL_Window;
 struct ImDrawData;
 
@@ -56,6 +58,12 @@ namespace hades
     }
 
     virtual void release_scene_target(SceneTargetHandle /*target*/) {}
+
+    /// Saves the next presented frame of the main window as a 24-bit BMP at
+    /// `path`, and requests made during one frame all receive that frame. The
+    /// docs capture tour uses it, and a backend that cannot read its frames
+    /// back ignores the request.
+    virtual void request_frame_capture(const std::string & /*path*/) {}
 
     virtual ~Renderer() = default;
   };
