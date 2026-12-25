@@ -101,6 +101,11 @@ Full site: <https://nenuadrian.github.io/hades-game-engine/>
 
 Metal, OpenGL, now Vulkan. Last pre-Vulkan commit: [`507e1d5c`](https://github.com/nenuadrian/hades-game-engine/tree/507e1d5c3bece7e09d78d668d4e3d652be0b2431).
 
+## Contributing
+
+Bug reports, example games, docs and fixes are welcome, and [CONTRIBUTING.md](CONTRIBUTING.md) says how to
+build the engine, run its tests and send a change.
+
 ## Citing
 
 If you use Hades in your work, the "Cite this repository" button on GitHub gives a BibTeX or APA entry built from [CITATION.cff](CITATION.cff).
